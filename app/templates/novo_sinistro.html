@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+
+{% block title %}Novo Sinistro{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h2 class="fw-bold">
+        <i class="bi bi-file-earmark-plus"></i> Novo Sinistro
+    </h2>
+    <p class="text-muted">Preencha os campos abaixo para registrar um novo sinistro</p>
+</div>
+
+<div class="form-container">
+    <form method="POST" action="{{ url_for('sinistros.novo') }}" class="needs-validation" novalidate>
+        <div class="row g-3">
+            
+            <div class="col-md-6">
+                <label for="tecnico" class="form-label">
+                    <strong>Técnico</strong> <span class="text-danger">*</span>
+                </label>
+                <input 
+                    type="text" 
+                    class="form-control" 
+                    id="tecnico"
+                    name="tecnico" 
+                    placeholder="Nome do técnico responsável"
+                    required
+                >
+                <div class="invalid-feedback">Por favor, insira o nome do técnico.</div>
+            </div>
+
+            <div class="col-md-6">
+                <label for="numero_sinistro" class="form-label">
+                    <strong>Número do Sinistro</strong> <span class="text-danger">*</span>
+                </label>
+                <input 
+                    type="text" 
+                    class="form-control" 
+                    id="numero_sinistro"
+                    name="numero_sinistro" 
+                    placeholder="Ex: 123456789"
+                    required
+                >
+                <div class="invalid-feedback">O número do sinistro é obrigatório.</div>
+            </div>
+
+            
+            <div class="col-md-6">
+                <label for="data_ocorrencia" class="form-label">
+                    <strong>Data da Ocorrência</strong> <span class="text-danger">*</span>
+                </label>
+                <input 
+                    type="date" 
+                    class="form-control" 
+                    id="data_ocorrencia"
+                    name="data_ocorrencia"
+                    required
+                >
+                <div class="invalid-feedback">A data de ocorrência é obrigatória.</div>
+            </div>
+
+            <div class="col-md-6">
+                <label for="data_aviso" class="form-label">
+                    <strong>Data do Aviso</strong> <span class="text-danger">*</span>
+                </label>
+                <input 
+                    type="date" 
+                    class="form-control" 
+                    id="data_aviso"
+                    name="data_aviso"
+                    required
+                >
+                <div class="invalid-feedback">A data do aviso é obrigatória.</div>
+            </div>
+
+            
+            <div class="col-md-4">
+                <label for="placa_segurado" class="form-label">
+                    <strong>Placa Segurado</strong> <span class="text-danger">*</span>
+                </label>
+                <input 
+                    type="text" 
+                    class="form-control" 
+                    id="placa_segurado"
+                    name="placa_segurado" 
+                    placeholder="Ex: ABC1234"
+                    required
+                >
+                <div class="invalid-feedback">A placa do segurado é obrigatória.</div>
+            </div>
+
+            <div class="col-md-4">
+                <label for="placa_terceiro" class="form-label">
+                    <strong>Placa Terceiro</strong>
+                </label>
+                <input 
+                    type="text" 
+                    class="form-control" 
+                    id="placa_terceiro"
+                    name="placa_terceiro" 
+                    placeholder="Ex: DEF5678 (opcional)"
+                >
+            </div>
+
+            <div class="col-md-4">
+                <label for="seguradora" class="form-label">
+                    <strong>Seguradora</strong> <span class="text-danger">*</span>
+                </label>
+                <input 
+                    type="text" 
+                    class="form-control" 
+                    id="seguradora"
+                    name="seguradora" 
+                    placeholder="Nome da seguradora"
+                    required
+                >
+                <div class="invalid-feedback">O nome da seguradora é obrigatório.</div>
+            </div>
+
+          
+           <div class="col-md-4">
+                <label for="status" class="form-label">
+                    <strong>Status</strong> <span class="text-danger">*</span>
+                </label>
+                <input 
+                    type="text" 
+                    class="form-control" 
+                    id="status"
+                    name="status" 
+                    placeholder="Status do sinistro"
+                    required
+                >
+                <div class="invalid-feedback">O status do sinistro é obrigatório.</div>
+            </div>
+
+            <div class="col-md-6">
+                <label for="prejuizo" class="form-label">
+                    <strong>Prejuízo Previsto</strong> <span class="text-danger">*</span>
+                </label>
+                <input 
+                    type="number" 
+                    class="form-control" 
+                    id="prejuizo"
+                    name="prejuizo" 
+                    placeholder="Ex: 5000.00"
+                    required
+                >
+                <div class="invalid-feedback">O valor do prejuízo é obrigatório.</div>
+            </div>
+
+        
+            <div class="col-12">
+                <label for="observacao" class="form-label">
+                    <strong>Observação</strong>
+                </label>
+                <textarea 
+                    class="form-control" 
+                    id="observacao"
+                    name="observacao" 
+                    rows="4"
+                    placeholder="Adicione informações adicionais sobre o sinistro..."
+                ></textarea>
+                <small class="text-muted">Opcional</small>
+            </div>
+
+            
+            <div class="col-12 d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-success btn-lg">
+                    <i class="bi bi-check-circle"></i> Salvar Sinistro
+                </button>
+
+                {% if erro %}
+    <div class="alert alert-danger">{{ erro }}</div>
+                {% endif %}
+
+                <a href="{{ url_for('sinistros.home') }}" class="btn btn-secondary btn-lg">
+                    <i class="bi bi-arrow-left"></i> Voltar à Lista
+                </a>
+            </div>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

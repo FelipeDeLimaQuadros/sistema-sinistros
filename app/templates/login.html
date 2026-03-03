@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Sistema de Sinistros{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-box">
+        <h1 class="text-center mb-4">SINISTROS</h1>
+        
+        {% if erro %}
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <strong>Erro!</strong> {{ erro }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endif %}
+
+        <form method="POST" class="login-form">
+            <div class="mb-3">
+                <label for="usuario" class="form-label">Usuário</label>
+                <input 
+                    type="text" 
+                    class="form-control form-control-lg" 
+                    id="usuario"
+                    name="usuario" 
+                    placeholder="Digite seu usuário" 
+                    required
+                    autofocus
+                >
+            </div>
+
+            <div class="mb-3">
+                <label for="senha" class="form-label">Senha</label>
+                <input 
+                    type="password" 
+                    class="form-control form-control-lg" 
+                    id="senha"
+                    name="senha" 
+                    placeholder="Digite sua senha" 
+                    required
+                >
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold">
+                ENTRAR
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

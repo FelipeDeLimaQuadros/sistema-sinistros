@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Sinistros - Lista{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <div class="d-flex justify-content-between align-items-center">
+        <h2 class="fw-bold">
+            <i class="bi bi-list-check"></i> SINISTROS
+        </h2>
+        <a href="{{ url_for('sinistros.novo') }}" class="btn btn-success btn-lg">
+            <i class="bi bi-plus-circle"></i> Novo Sinistro
+        </a>
+    </div>
+</div>
+
+{% if sinistros %}
+    <div class="table-responsive">
+        <table class="table table-striped table-hover border">
+            <thead class="table-dark">
+                <tr>
+                    <th>Técnico</th>
+                    <th>Data da Ocorrência</th>
+                    <th>Data do Aviso</th>
+                    <th>Número do Sinistro</th>
+                    <th>Seguradora</th>
+                    <th>Placa Segurado</th>
+                    <th>Placa Terceiro</th>
+                    <th>Status</th>
+                    <th>Prejuízo</th>
+                    <th>Observação</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sinistro in sinistros %}
+                <tr>
+                    <td>{{ sinistro.tecnico }}</td>
+                    <td>
+                        <small>{{ sinistro.data_ocorrencia }}</small>
+                    </td>
+                    <td>
+                        <small>{{ sinistro.data_aviso }}</small>
+                    </td>
+                    <td>
+                        <code>{{ sinistro.numero_sinistro }}</code>
+                    </td>
+                    <td>{{ sinistro.seguradora }}</td>
+                    <td>
+                        <code class="text-primary">{{ sinistro.placa_segurado }}</code>
+                    </td>
+                    <td>
+                        {% if sinistro.placa_terceiro %}
+                            <code class="text-warning">{{ sinistro.placa_terceiro }}</code>
+                        {% else %}
+                            <span class="text-muted">—</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <span class="badge bg-info text-dark">{{ sinistro.status }}</span>
+                    </td>
+                    <td>
+                        <strong>{{ sinistro.prejuizo }}</strong>
+                    </td>
+                    <td>
+                        <small class="text-muted">{{ sinistro.observacao or '—' }}</small>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="text-muted text-center mt-3">
+        <small>Total de sinistros: <strong>{{ sinistros|length }}</strong></small>
+    </div>
+{% else %}
+    <div class="alert alert-info" role="alert">
+        <i class="bi bi-info-circle"></i>
+        <strong>Nenhum sinistro cadastrado.</strong>
+        <a href="{{ url_for('sinistros.novo') }}" class="alert-link">Criar agora</a>
+    </div>
+{% endif %}
+{% endblock %}
